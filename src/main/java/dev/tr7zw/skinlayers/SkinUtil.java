@@ -162,7 +162,7 @@ public class SkinUtil {
         */
         //? }
         TextureRepsonse response = getTexture(skinLocation, profile, null);
-        if(response == null || response.loading) {
+        if (response == null || response.loading) {
             // Skin is still loading, don't do anything yet
             return false;
         }
@@ -198,7 +198,7 @@ public class SkinUtil {
             return false; // no skin
         }
         TextureRepsonse response = SkinUtil.getTexture(playerSkin, gameprofile, settings);
-        if(response == null || response.loading) {
+        if (response == null || response.loading) {
             // Skin is still loading, don't do anything yet
             settings.setInitialized(false);
             return false;

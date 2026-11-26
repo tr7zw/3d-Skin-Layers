@@ -19,6 +19,7 @@ import java.net.*;
 import java.nio.file.*;
 import java.util.concurrent.*;
 
+// Evil hacky workaround to 26.4 not keeping any sane references to the actual skin texture around, and loading the texture from the gpu also doesn't seem to work.
 public class SkinTextureLoader {
 
     private static final Path root = Minecraft.getInstance().gameDirectory.toPath().resolve("assets/skins");
@@ -35,7 +36,7 @@ public class SkinTextureLoader {
         Path file = root.resolve(hash.length() > 2 ? hash.substring(0, 2) : "xx").resolve(hash);
         return CompletableFuture.supplyAsync(() -> {
             try {
-                return downloadSkin(file, textureInfo.getUrl());
+                return processLegacySkin(downloadSkin(file, textureInfo.getUrl()), textureInfo.getUrl());
             } catch (IOException e) {
                 throw new CompletionException(e);
             }
@@ -87,6 +88,72 @@ public class SkinTextureLoader {
 
             return e;
         }
+    }
+
+    private static NativeImage processLegacySkin(NativeImage image, final String url) {
+        int height = image.getHeight();
+        int width = image.getWidth();
+        if (width == 64 && (height == 32 || height == 64)) {
+            boolean isLegacy = height == 32;
+            if (isLegacy) {
+                NativeImage newImage = new NativeImage(64, 64, true);
+                newImage.copyFrom(image);
+                image.close();
+                image = newImage;
+                newImage.fillRect(0, 32, 64, 32, 0);
+                newImage.copyRect(4, 16, 16, 32, 4, 4, true, false);
+                newImage.copyRect(8, 16, 16, 32, 4, 4, true, false);
+                newImage.copyRect(0, 20, 24, 32, 4, 12, true, false);
+                newImage.copyRect(4, 20, 16, 32, 4, 12, true, false);
+                newImage.copyRect(8, 20, 8, 32, 4, 12, true, false);
+                newImage.copyRect(12, 20, 16, 32, 4, 12, true, false);
+                newImage.copyRect(44, 16, -8, 32, 4, 4, true, false);
+                newImage.copyRect(48, 16, -8, 32, 4, 4, true, false);
+                newImage.copyRect(40, 20, 0, 32, 4, 12, true, false);
+                newImage.copyRect(44, 20, -8, 32, 4, 12, true, false);
+                newImage.copyRect(48, 20, -16, 32, 4, 12, true, false);
+                newImage.copyRect(52, 20, -8, 32, 4, 12, true, false);
+            }
+
+            setNoAlpha(image, 0, 0, 32, 16);
+            if (isLegacy) {
+                doNotchTransparencyHack(image, 32, 0, 64, 32);
+            }
+
+            setNoAlpha(image, 0, 16, 64, 32);
+            setNoAlpha(image, 16, 48, 48, 64);
+            return image;
+        } else {
+            image.close();
+            throw new IllegalStateException("Discarding incorrectly sized (" + width + "x" + height + ") skin texture from " + url);
+        }
+    }
+
+    private static void doNotchTransparencyHack(final NativeImage image, final int x0, final int y0, final int x1, final int y1) {
+        for(int x = x0; x < x1; ++x) {
+            for(int y = y0; y < y1; ++y) {
+                int pix = image.getPixel(x, y);
+                if (ARGB.alpha(pix) < 128) {
+                    return;
+                }
+            }
+        }
+
+        for(int x = x0; x < x1; ++x) {
+            for(int y = y0; y < y1; ++y) {
+                image.setPixel(x, y, image.getPixel(x, y) & 16777215);
+            }
+        }
+
+    }
+
+    private static void setNoAlpha(final NativeImage image, final int x0, final int y0, final int x1, final int y1) {
+        for(int x = x0; x < x1; ++x) {
+            for(int y = y0; y < y1; ++y) {
+                image.setPixel(x, y, ARGB.opaque(image.getPixel(x, y)));
+            }
+        }
+
     }
 
 }
