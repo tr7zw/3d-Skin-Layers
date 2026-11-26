@@ -1,29 +1,24 @@
 package dev.tr7zw.skinlayers;
 
-import java.util.Optional;
-import java.util.concurrent.TimeUnit;
-
-import com.google.common.cache.Cache;
-import com.google.common.cache.CacheBuilder;
-import com.google.common.cache.RemovalListener;
-import com.google.common.cache.RemovalNotification;
-import com.mojang.authlib.GameProfile;
-import com.mojang.blaze3d.platform.NativeImage;
-
-import dev.tr7zw.skinlayers.accessor.HttpTextureAccessor;
-import dev.tr7zw.skinlayers.accessor.NativeImageAccessor;
-import dev.tr7zw.skinlayers.accessor.PlayerSettings;
-import dev.tr7zw.skinlayers.accessor.SkullSettings;
-import dev.tr7zw.skinlayers.api.SkinLayersAPI;
-import dev.tr7zw.transition.mc.PlayerUtil;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.AbstractTexture;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import com.google.common.cache.*;
+import com.mojang.authlib.*;
+import com.mojang.blaze3d.platform.*;
+import dev.tr7zw.skinlayers.accessor.*;
+import dev.tr7zw.skinlayers.api.*;
+import dev.tr7zw.transition.mc.*;
+import net.minecraft.client.*;
+import net.minecraft.client.renderer.texture.*;
+import net.minecraft.client.resources.*;
 import net.minecraft.resources.*;
-import net.minecraft.server.packs.resources.Resource;
+import net.minecraft.server.packs.resources.*;
+
+import java.util.*;
+import java.util.concurrent.*;
 
 public class SkinUtil {
 
+    private static final Cache<Identifier, Boolean> SKIN_CHECK_CACHE = CacheBuilder.newBuilder()
+            .expireAfterAccess(60L, TimeUnit.SECONDS).build();
     private static final Cache<Identifier, NativeImage> CACHE = CacheBuilder.newBuilder()
             .expireAfterAccess(60L, TimeUnit.SECONDS).removalListener(new RemovalListener<Identifier, NativeImage>() {
 
@@ -37,7 +32,7 @@ public class SkinUtil {
                 }
             }).build();
 
-    public static NativeImage getTexture(Identifier resourceLocation, SkullSettings settings) {
+    public static NativeImage getTexture(Identifier resourceLocation, GameProfile profile, SkullSettings settings) {
         if (resourceLocation == null) {
             return null;
         }
@@ -47,30 +42,46 @@ public class SkinUtil {
             if (cachedImage != null && (Object) cachedImage instanceof NativeImageAccessor ac
                     && ac.skinlayers$isAllocated()) {
                 return cachedImage;
+            } else if (SKIN_CHECK_CACHE.getIfPresent(resourceLocation) != null) {
+                return null; // currently processing, don't try again
             } else {
                 // got invalidated, remove from cache
                 CACHE.invalidate(resourceLocation);
             }
-            //? if >= 1.19.0 {
+            //? if >=1.19.0 {
 
             Optional<Resource> optionalRes = Minecraft.getInstance().getResourceManager().getResource(resourceLocation);
             if (optionalRes.isPresent()) {
                 Resource resource = optionalRes.get();
                 NativeImage skin = NativeImage.read(resource.open());
-                //? } else {
+                //?} else {
 
-                //    if(Minecraft.getInstance().getResourceManager().hasResource(resourceLocation)) {
-                //        Resource resource = Minecraft.getInstance().getResourceManager().getResource(resourceLocation);
-                //        NativeImage skin = NativeImage.read(resource.getInputStream());
-                //? }
+                /*if(Minecraft.getInstance().getResourceManager().hasResource(resourceLocation)) {
+                    Resource resource = Minecraft.getInstance().getResourceManager().getResource(resourceLocation);
+                    NativeImage skin = NativeImage.read(resource.getInputStream());
+                *///?}
                 CACHE.put(resourceLocation, skin);
                 return skin;
             }
-            AbstractTexture texture = Minecraft.getInstance().getTextureManager().getTexture(resourceLocation);
+            var texture = Minecraft.getInstance().getTextureManager().getTexture(resourceLocation);
             if (texture == null) {
                 return null;
             }
 
+            //? if >=26.4 {
+
+            if (profile != null && texture instanceof TextureResources textureResources) {
+                int mipLevel = texture.textureView().baseMipLevel();
+                if (texture.textureView().getHeight(mipLevel) == 64 && texture.textureView().getWidth(mipLevel) == 64) {
+                    SKIN_CHECK_CACHE.put(resourceLocation, true);
+                    SkinTextureLoader.loadSkin(profile).thenAccept(skin -> {
+                        CACHE.put(resourceLocation, skin);
+                    });
+                    return null;
+                }
+            }
+            //?} else {
+            /*
             if (texture instanceof HttpTextureAccessor) {
                 HttpTextureAccessor httpTexture = (HttpTextureAccessor) texture;
                 try {
@@ -95,6 +106,8 @@ public class SkinUtil {
                 }
                 return null; // not yet initialized, but also not ready
             }
+             */
+            //?}
             // This would work, but hd skins will crash the JVM. Only
             /*
              * try { NativeImage img = new NativeImage(Format.RGBA, 64, 64, true);
@@ -116,30 +129,37 @@ public class SkinUtil {
     }
 
     public static boolean setup3dLayers(
-            //? if >= 1.21.9 {
+            //? if >=1.21.9 {
 
             net.minecraft.world.entity.Avatar abstractClientPlayerEntity,
-            //? } else {
-            /*
-                     net.minecraft.client.player.AbstractClientPlayer abstractClientPlayerEntity,
-                    *///? }
+            //?} else {
+
+            /*net.minecraft.client.player.AbstractClientPlayer abstractClientPlayerEntity,
+             *///?}
             PlayerSettings settings, boolean thinArms) {
         var skinLocation = PlayerUtil.getPlayerSkin(abstractClientPlayerEntity);
         if (skinLocation == null) {
             return false;// this *should* never happen, but just to be sure
         }
         if (skinLocation.equals(settings.getCurrentSkin()) && thinArms == settings.hasThinArms()) { // if they are
-                                                                                                    // equal, the skin
-                                                                                                    // is processed and
-                                                                                                    // either failed or
-                                                                                                    // is ready
+            // equal, the skin
+            // is processed and
+            // either failed or
+            // is ready
             return settings.getHeadMesh() != null;
         }
         // Starting here should only run in case the skin has changed by getting
         // loaded/another mod changed the skin
-        NativeImage skin = getTexture(skinLocation, null);
+        //? if >= 26.4 {
+        var profile = PlayerUtil.getProfile(abstractClientPlayerEntity.getProfile());
+        //? } else {
+        /*
+        GameProfile profile = null;
+        */
+        //? }
+        NativeImage skin = getTexture(skinLocation, profile, null);
         if (skin == null || skin.getWidth() != 64 || skin.getHeight() != 64) { // Skin is null or not a 64x64 skin, hd
-                                                                               // skins won't work
+            // skins won't work
             settings.setCurrentSkin(skinLocation);
             settings.setThinArms(thinArms);
             settings.clearMeshes();
@@ -169,7 +189,7 @@ public class SkinUtil {
         if (playerSkin == null) {
             return false; // no skin
         }
-        NativeImage skin = SkinUtil.getTexture(playerSkin, settings);
+        NativeImage skin = SkinUtil.getTexture(playerSkin, gameprofile, settings);
         if (skin == null || skin.getWidth() != 64 || skin.getHeight() != 64) {
             return false;
         }
@@ -182,7 +202,7 @@ public class SkinUtil {
         if (playerSkin == null) {
             return false; // no skin
         }
-        NativeImage skin = SkinUtil.getTexture(playerSkin, settings);
+        NativeImage skin = SkinUtil.getTexture(playerSkin, null, settings);
         if (skin == null || skin.getWidth() != 64 || skin.getHeight() != 64) {
             return false;
         }
