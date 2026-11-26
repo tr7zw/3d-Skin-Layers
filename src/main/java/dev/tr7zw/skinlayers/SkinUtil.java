@@ -176,11 +176,15 @@ public class SkinUtil {
         settings.setLeftLegMesh(SkinLayersAPI.getMeshHelper().create3DMesh(response.skin, 4, 12, 4, 0, 48, true, 0f));
         settings.setRightLegMesh(SkinLayersAPI.getMeshHelper().create3DMesh(response.skin, 4, 12, 4, 0, 32, true, 0f));
         if (thinArms) {
-            settings.setLeftArmMesh(SkinLayersAPI.getMeshHelper().create3DMesh(response.skin, 3, 12, 4, 48, 48, true, -2f));
-            settings.setRightArmMesh(SkinLayersAPI.getMeshHelper().create3DMesh(response.skin, 3, 12, 4, 40, 32, true, -2f));
+            settings.setLeftArmMesh(
+                    SkinLayersAPI.getMeshHelper().create3DMesh(response.skin, 3, 12, 4, 48, 48, true, -2f));
+            settings.setRightArmMesh(
+                    SkinLayersAPI.getMeshHelper().create3DMesh(response.skin, 3, 12, 4, 40, 32, true, -2f));
         } else {
-            settings.setLeftArmMesh(SkinLayersAPI.getMeshHelper().create3DMesh(response.skin, 4, 12, 4, 48, 48, true, -2));
-            settings.setRightArmMesh(SkinLayersAPI.getMeshHelper().create3DMesh(response.skin, 4, 12, 4, 40, 32, true, -2));
+            settings.setLeftArmMesh(
+                    SkinLayersAPI.getMeshHelper().create3DMesh(response.skin, 4, 12, 4, 48, 48, true, -2));
+            settings.setRightArmMesh(
+                    SkinLayersAPI.getMeshHelper().create3DMesh(response.skin, 4, 12, 4, 40, 32, true, -2));
         }
         settings.setTorsoMesh(SkinLayersAPI.getMeshHelper().create3DMesh(response.skin, 8, 12, 4, 16, 32, true, 0));
         settings.setHeadMesh(SkinLayersAPI.getMeshHelper().create3DMesh(response.skin, 8, 8, 8, 32, 0, false, 0.6f));
@@ -206,7 +210,8 @@ public class SkinUtil {
         if (response.skin == null || response.skin.getWidth() != 64 || response.skin.getHeight() != 64) {
             return false;
         }
-        settings.setupHeadLayers(SkinLayersAPI.getMeshHelper().create3DMesh(response.skin, 8, 8, 8, 32, 0, false, 0.6f));
+        settings.setupHeadLayers(
+                SkinLayersAPI.getMeshHelper().create3DMesh(response.skin, 8, 8, 8, 32, 0, false, 0.6f));
         settings.setInitialized(true);
         return true;
     }

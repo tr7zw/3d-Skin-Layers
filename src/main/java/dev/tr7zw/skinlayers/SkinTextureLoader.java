@@ -125,13 +125,15 @@ public class SkinTextureLoader {
             return image;
         } else {
             image.close();
-            throw new IllegalStateException("Discarding incorrectly sized (" + width + "x" + height + ") skin texture from " + url);
+            throw new IllegalStateException(
+                    "Discarding incorrectly sized (" + width + "x" + height + ") skin texture from " + url);
         }
     }
 
-    private static void doNotchTransparencyHack(final NativeImage image, final int x0, final int y0, final int x1, final int y1) {
-        for(int x = x0; x < x1; ++x) {
-            for(int y = y0; y < y1; ++y) {
+    private static void doNotchTransparencyHack(final NativeImage image, final int x0, final int y0, final int x1,
+            final int y1) {
+        for (int x = x0; x < x1; ++x) {
+            for (int y = y0; y < y1; ++y) {
                 int pix = image.getPixel(x, y);
                 if (ARGB.alpha(pix) < 128) {
                     return;
@@ -139,8 +141,8 @@ public class SkinTextureLoader {
             }
         }
 
-        for(int x = x0; x < x1; ++x) {
-            for(int y = y0; y < y1; ++y) {
+        for (int x = x0; x < x1; ++x) {
+            for (int y = y0; y < y1; ++y) {
                 image.setPixel(x, y, image.getPixel(x, y) & 16777215);
             }
         }
@@ -148,8 +150,8 @@ public class SkinTextureLoader {
     }
 
     private static void setNoAlpha(final NativeImage image, final int x0, final int y0, final int x1, final int y1) {
-        for(int x = x0; x < x1; ++x) {
-            for(int y = y0; y < y1; ++y) {
+        for (int x = x0; x < x1; ++x) {
+            for (int y = y0; y < y1; ++y) {
                 image.setPixel(x, y, ARGB.opaque(image.getPixel(x, y)));
             }
         }
