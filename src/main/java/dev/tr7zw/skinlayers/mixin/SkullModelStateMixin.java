@@ -23,7 +23,7 @@ public class SkullModelStateMixin implements SkullModelStateAccessor {
 
 }
 //? } else {
-/*
- @Mixin(targets = "net.minecraft.client.Minecraft") // dummy for older versions
- public class SkullModelStateMixin {}
+
+/*@Mixin(targets = "net.minecraft.client.Minecraft") // dummy for older versions
+public class SkullModelStateMixin {}
 *///? }

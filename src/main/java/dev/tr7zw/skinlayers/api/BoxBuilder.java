@@ -24,9 +24,9 @@ public interface BoxBuilder {
                     box.height(), box.depth());
             return cubeList.getCubes().get(0).bake(box.textureWidth(), box.textureHeight());
             //? } else {
-            /*
-             return new Cube(box.u(), box.v(), box.x(), box.y(), box.z(), box.width(), box.height(), box.depth(), 0, 0, 0,
-                  box.mirror(), box.textureWidth(), box.textureHeight());
+
+            /*return new Cube(box.u(), box.v(), box.x(), box.y(), box.z(), box.width(), box.height(), box.depth(), 0, 0, 0,
+                 box.mirror(), box.textureWidth(), box.textureHeight());
             *///? }
         }
     };

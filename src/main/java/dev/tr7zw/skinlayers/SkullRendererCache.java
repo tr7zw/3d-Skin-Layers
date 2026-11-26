@@ -9,8 +9,8 @@ import net.minecraft.resources.*;
 
 import com.mojang.authlib.GameProfile;
 //? } else {
-/*
- import net.minecraft.world.item.ItemStack;
+
+/*import net.minecraft.world.item.ItemStack;
 *///? }
 
 public class SkullRendererCache {
@@ -21,8 +21,8 @@ public class SkullRendererCache {
 
     public static WeakHashMap<GameProfile, SkullSettings> itemCache = new WeakHashMap<>();
     //? } else {
-    /*
-     public static WeakHashMap<ItemStack, SkullSettings> itemCache = new WeakHashMap<>();
+
+    /*public static WeakHashMap<ItemStack, SkullSettings> itemCache = new WeakHashMap<>();
     *///? }
 
     public static class ItemSettings implements SkullSettings {

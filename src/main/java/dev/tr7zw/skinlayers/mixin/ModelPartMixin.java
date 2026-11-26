@@ -49,33 +49,33 @@ public class ModelPartMixin implements ModelPartInjector {
         }
     }
     //? } else {
-    /*
-     @Inject(method = "Lnet/minecraft/client/model/geom/ModelPart;render(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;IIFFFF)V", at = @At(value = "HEAD"), cancellable = true)
-     public void render(PoseStack poseStack, VertexConsumer vertexConsumer, int light, int overlay, float red, float green, float blue, float alpha,
-             CallbackInfo ci) {
-         if (visible && injectedMesh != null) {
-             poseStack.pushPose();
-             translateAndRotate(poseStack);
-             offsetProvider.applyOffset(poseStack, injectedMesh);
-             injectedMesh.render((ModelPart)(Object)this, poseStack, vertexConsumer, light, overlay, red, green, blue, alpha);
-             poseStack.popPose();
-             ci.cancel();
-             return;
-         }
-     //? if >= 1.17.0 {
+
+    /*@Inject(method = "Lnet/minecraft/client/model/geom/ModelPart;render(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;IIFFFF)V", at = @At(value = "HEAD"), cancellable = true)
+    public void render(PoseStack poseStack, VertexConsumer vertexConsumer, int light, int overlay, float red, float green, float blue, float alpha,
+            CallbackInfo ci) {
+        if (visible && injectedMesh != null) {
+            poseStack.pushPose();
+            translateAndRotate(poseStack);
+            offsetProvider.applyOffset(poseStack, injectedMesh);
+            injectedMesh.render((ModelPart)(Object)this, poseStack, vertexConsumer, light, overlay, red, green, blue, alpha);
+            poseStack.popPose();
+            ci.cancel();
+            return;
+        }
+    //? if >= 1.17.0 {
     
-             if(visible && dev.tr7zw.skinlayers.util.SodiumWorkaround.IS_SODIUM_WORKAROUND_NEEDED && (children.containsKey("head") || children.containsKey("hat"))) {
-                     poseStack.pushPose();
-                      translateAndRotate(poseStack);
-                      compile(poseStack.last(), vertexConsumer, light, overlay, red, green, blue, alpha);
-                      for(java.util.Map.Entry<String, ModelPart> child : this.children.entrySet()) {
-                             child.getValue().render(poseStack, vertexConsumer, light, overlay, red, green, blue, alpha);
-                      }       
-                      poseStack.popPose();
-                      ci.cancel();
-             }
-     //? }
-     }
+            if(visible && dev.tr7zw.skinlayers.util.SodiumWorkaround.IS_SODIUM_WORKAROUND_NEEDED && (children.containsKey("head") || children.containsKey("hat"))) {
+                    poseStack.pushPose();
+                     translateAndRotate(poseStack);
+                     compile(poseStack.last(), vertexConsumer, light, overlay, red, green, blue, alpha);
+                     for(java.util.Map.Entry<String, ModelPart> child : this.children.entrySet()) {
+                            child.getValue().render(poseStack, vertexConsumer, light, overlay, red, green, blue, alpha);
+                     }       
+                     poseStack.popPose();
+                     ci.cancel();
+            }
+    //? }
+    }
     
     *///? }
 
@@ -91,11 +91,11 @@ public class ModelPartMixin implements ModelPartInjector {
     }
 
     //? if >= 1.17.0 && < 1.21.0 {
-    /*
-     @Shadow
-     public void compile(PoseStack.Pose pose, VertexConsumer vertexConsumer, int packedLight, int packedOverlay,
-            float red, float green, float blue, float alpha) {
-     }
+
+    /*@Shadow
+    public void compile(PoseStack.Pose pose, VertexConsumer vertexConsumer, int packedLight, int packedOverlay,
+           float red, float green, float blue, float alpha) {
+    }
     *///? }
 
     @Override

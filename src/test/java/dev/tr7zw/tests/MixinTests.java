@@ -40,11 +40,11 @@ public class MixinTests {
 
         objenesis.newInstance(net.minecraft.client.renderer.special.PlayerHeadSpecialRenderer.class);
         //? } else if >= 1.21.4 {
-        /*
-        objenesis.newInstance(net.minecraft.client.renderer.special.SkullSpecialRenderer.class);
+
+        /*objenesis.newInstance(net.minecraft.client.renderer.special.SkullSpecialRenderer.class);
         *///? } else {
-        /*
-        objenesis.newInstance(net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer.class);
+
+        /*objenesis.newInstance(net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer.class);
         *///? }
         objenesis.newInstance(CustomHeadLayer.class);
         objenesis.newInstance(Deadmau5EarsLayer.class);
@@ -58,8 +58,8 @@ public class MixinTests {
 
         objenesis.newInstance(net.minecraft.client.renderer.entity.player.AvatarRenderer.class);
         //? } else {
-        /*
-        objenesis.newInstance(net.minecraft.client.renderer.entity.player.PlayerRenderer.class);
+
+        /*objenesis.newInstance(net.minecraft.client.renderer.entity.player.PlayerRenderer.class);
         *///? }
     }
 

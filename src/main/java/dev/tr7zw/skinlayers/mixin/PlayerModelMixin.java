@@ -36,10 +36,10 @@ public class PlayerModelMixin<T extends LivingEntity> extends HumanoidModel impl
     }
     //? } else {
 
-    // public PlayerModelMixin(float f) {
-    // super(f);
-    // }
-    //? }
+    /*public PlayerModelMixin(float f) {
+    super(f);
+    }
+    *///? }
 
     @Shadow
     public ModelPart leftSleeve;
@@ -80,16 +80,16 @@ public class PlayerModelMixin<T extends LivingEntity> extends HumanoidModel impl
             return;
         }
         //? } else {
-        /*
-         public void setupAnim(
-         net.minecraft.client.renderer.entity.state.AvatarRenderState playerRenderState,
-         CallbackInfo ci) {
-         net.minecraft.client.player.AbstractClientPlayer abstractClientPlayer = null;
-         if (playerRenderState instanceof EntityRenderStateExtender extender && extender.getTransitionEntity() instanceof net.minecraft.client.player.AbstractClientPlayer entity) {
-            abstractClientPlayer = entity;
-         } else {
-             return;
-         }
+
+        /*public void setupAnim(
+        net.minecraft.client.renderer.entity.state.AvatarRenderState playerRenderState,
+        CallbackInfo ci) {
+        net.minecraft.client.player.AbstractClientPlayer abstractClientPlayer = null;
+        if (playerRenderState instanceof EntityRenderStateExtender extender && extender.getTransitionEntity() instanceof net.minecraft.client.player.AbstractClientPlayer entity) {
+           abstractClientPlayer = entity;
+        } else {
+            return;
+        }
         *///? }
 
         PlayerSettings settings = (PlayerSettings) abstractClientPlayer;

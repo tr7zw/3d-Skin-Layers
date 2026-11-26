@@ -21,8 +21,8 @@ import net.minecraft.world.level.Level;
 
 net.minecraft.world.entity.Avatar.class
 //? } else {
-/*
- net.minecraft.world.entity.player.Player.class
+
+/*net.minecraft.world.entity.player.Player.class
 *///? }
 )
 public abstract class PlayerMixin extends LivingEntity implements PlayerSettings {

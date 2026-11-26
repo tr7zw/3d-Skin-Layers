@@ -113,10 +113,10 @@ public class ConfigScreenProvider {
             options.add(getOnOffOption("text.skinlayers.fastrender.enable", () -> SkinLayersModBase.config.fastRender,
                     (b) -> SkinLayersModBase.config.fastRender = b));
             //? if < 1.21.2 {
-            /*
-             options.add(getOnOffOption("text.skinlayers.compatibilityMode.enable",
-                    () -> SkinLayersModBase.config.compatibilityMode,
-                    (b) -> SkinLayersModBase.config.compatibilityMode = b));
+
+            /*options.add(getOnOffOption("text.skinlayers.compatibilityMode.enable",
+                   () -> SkinLayersModBase.config.compatibilityMode,
+                   (b) -> SkinLayersModBase.config.compatibilityMode = b));
             *///? }
                //? if >= 1.20.0 {
 

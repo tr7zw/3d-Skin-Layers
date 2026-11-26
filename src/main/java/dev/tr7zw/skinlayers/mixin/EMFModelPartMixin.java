@@ -57,7 +57,7 @@ public abstract class EMFModelPartMixin implements ModelPartInjector {
 
 }
 //? } else {
-/*
- @Mixin(net.minecraft.client.Minecraft.class)
- public abstract class EMFModelPartMixin{} // DUMMY
+
+/*@Mixin(net.minecraft.client.Minecraft.class)
+public abstract class EMFModelPartMixin{} // DUMMY
 *///? }

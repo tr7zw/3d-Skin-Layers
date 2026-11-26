@@ -27,11 +27,11 @@ import org.joml.Vector3f;
 import org.joml.Vector4f;
 //? } else {
 
-// import com.mojang.math.Vector3f;
-// import com.mojang.math.Vector4f;
-// import com.mojang.math.Matrix3f;
-// import com.mojang.math.Matrix4f;
-//? }
+/*import com.mojang.math.Vector3f;
+import com.mojang.math.Vector4f;
+import com.mojang.math.Matrix3f;
+import com.mojang.math.Matrix4f;
+*///? }
 
 /**
  * Cut down copy of the Vanilla ModelPart to bypass Optifine/Sodium screwing
@@ -60,19 +60,19 @@ public class CustomizableModelPart extends CustomModelPart implements Mesh {
         this.zRot = partPose.zRot();
     }
     //? } else if >= 1.17.0 {
-    /*
-      public void loadPose(PartPose partPose) {
-            this.x = partPose.x;
-            this.y = partPose.y;
-            this.z = partPose.z;
-            this.xRot = partPose.xRot;
-            this.yRot = partPose.yRot;
-            this.zRot = partPose.zRot;
-        }
+
+    /*public void loadPose(PartPose partPose) {
+          this.x = partPose.x;
+          this.y = partPose.y;
+          this.z = partPose.z;
+          this.xRot = partPose.xRot;
+          this.yRot = partPose.yRot;
+          this.zRot = partPose.zRot;
+      }
     *///? } else {
 
-    // public void loadPose(ModelPart partPose){copyFrom(partPose);}
-    //? }
+    /*public void loadPose(ModelPart partPose){copyFrom(partPose);}
+    *///? }
 
     public void copyFrom(ModelPart modelPart) {
         this.xRot = modelPart.xRot;
@@ -122,12 +122,12 @@ public class CustomizableModelPart extends CustomModelPart implements Mesh {
         }
 
         //? if < 1.21.0 {
-        /*
-         float r,g,b,a;
-         a = ((color >> 24) & 0xFF) / 255F;
-         r = ((color >> 16) & 0xFF) / 255F;
-         g = ((color >> 8) & 0xFF) / 255F;
-         b = (color & 0xFF) / 255F;
+
+        /*float r,g,b,a;
+        a = ((color >> 24) & 0xFF) / 255F;
+        r = ((color >> 16) & 0xFF) / 255F;
+        g = ((color >> 8) & 0xFF) / 255F;
+        b = (color & 0xFF) / 255F;
         *///? }
 
         for (ModelPart modelPart : this.children.values()) {
@@ -135,8 +135,8 @@ public class CustomizableModelPart extends CustomModelPart implements Mesh {
 
             modelPart.render(poseStack, vertexConsumer, light, overlay, color);
             //? } else {
-            /*
-             modelPart.render(poseStack, vertexConsumer, light, overlay, r, g, b, a);
+
+            /*modelPart.render(poseStack, vertexConsumer, light, overlay, r, g, b, a);
             *///? }
         }
         poseStack.popPose();
@@ -150,20 +150,20 @@ public class CustomizableModelPart extends CustomModelPart implements Mesh {
         if (this.xRot != 0.0F || this.yRot != 0.0F || this.zRot != 0.0F)
             poseStack.mulPose((new Matrix4f()).rotationZYX(this.zRot, this.yRot, this.xRot));
         //? } else if >= 1.19.3 {
-        /*
-        if (this.xRot != 0.0F || this.yRot != 0.0F || this.zRot != 0.0F)
-            poseStack.mulPose((new Quaternionf()).rotationZYX(this.zRot, this.yRot, this.xRot));
-        */
-        //? } else {
 
-        // if (this.zRot != 0.0F)
-        //     poseStack.mulPose(Vector3f.ZP.rotation(this.zRot));
-        //  if (this.yRot != 0.0F)
-        //       poseStack.mulPose(Vector3f.YP.rotation(this.yRot));
-        //   if (this.xRot != 0.0F)
-        //      poseStack.mulPose(Vector3f.XP.rotation(this.xRot));
-        //? }
-        //spotless:on
+        /*if (this.xRot != 0.0F || this.yRot != 0.0F || this.zRot != 0.0F)
+            poseStack.mulPose((new Quaternionf()).rotationZYX(this.zRot, this.yRot, this.xRot));
+        
+        *///? } else {
+
+        /*if (this.zRot != 0.0F)
+            poseStack.mulPose(Vector3f.ZP.rotation(this.zRot));
+         if (this.yRot != 0.0F)
+              poseStack.mulPose(Vector3f.YP.rotation(this.yRot));
+          if (this.xRot != 0.0F)
+             poseStack.mulPose(Vector3f.XP.rotation(this.xRot));
+        *///? }
+           //spotless:on
     }
 
     // render constants to reduce allocations
@@ -177,12 +177,12 @@ public class CustomizableModelPart extends CustomModelPart implements Mesh {
         Matrix3f matrix3f = pose.normal();
 
         //? if < 1.21.0 {
-        /*
-         float red,green,blue,alpha;
-         alpha = ((color >> 24) & 0xFF) / 255F;
-         red = ((color >> 16) & 0xFF) / 255F;
-         green = ((color >> 8) & 0xFF) / 255F;
-         blue = (color & 0xFF) / 255F;
+
+        /*float red,green,blue,alpha;
+        alpha = ((color >> 24) & 0xFF) / 255F;
+        red = ((color >> 16) & 0xFF) / 255F;
+        green = ((color >> 8) & 0xFF) / 255F;
+        blue = (color & 0xFF) / 255F;
         *///? }
 
         for (int id = 0; id < polygonData.length; id += polyDataSize) {
@@ -201,11 +201,11 @@ public class CustomizableModelPart extends CustomModelPart implements Mesh {
                 matrix4f.transform(vector4f[o]);
                 //? } else {
 
-                //    vector3f.transform(matrix3f);
-                //   for (int o = 0; o < 4; o++) {
-                //      vector4f[o].transform(matrix4f);
-                //? }
-                //? if >= 1.21.0 {
+                /*vector3f.transform(matrix3f);
+                for (int o = 0; o < 4; o++) {
+                  vector4f[o].transform(matrix4f);
+                *///? }
+                   //? if >= 1.21.0 {
 
                 vertexConsumer.addVertex(vector4f[o].x(), vector4f[o].y(), vector4f[o].z());
                 vertexConsumer.setColor(color);
@@ -214,12 +214,12 @@ public class CustomizableModelPart extends CustomModelPart implements Mesh {
                 vertexConsumer.setLight(light);
                 vertexConsumer.setNormal(vector3f.x(), vector3f.y(), vector3f.z());
                 //? } else {
-                /*
-                 vertexConsumer.vertex(vector4f[o].x(), vector4f[o].y(), vector4f[o].z(),
-                 red, green, blue, alpha,
-                 polygonData[id + 3 + (o * 5) + 3], polygonData[id + 3 + (o * 5) + 4],
-                 overlay, light,
-                 vector3f.x(), vector3f.y(), vector3f.z());
+
+                /*vertexConsumer.vertex(vector4f[o].x(), vector4f[o].y(), vector4f[o].z(),
+                red, green, blue, alpha,
+                polygonData[id + 3 + (o * 5) + 3], polygonData[id + 3 + (o * 5) + 4],
+                overlay, light,
+                vector3f.x(), vector3f.y(), vector3f.z());
                 *///? }
             }
         }
@@ -231,29 +231,29 @@ public class CustomizableModelPart extends CustomModelPart implements Mesh {
 
             cube.compile(pose, vertexConsumer, light, overlay, color);
             //? } else if >= 1.17.0 {
-            /*
-             cube.compile(pose, vertexConsumer, light, overlay, red, green, blue, alpha);
+
+            /*cube.compile(pose, vertexConsumer, light, overlay, red, green, blue, alpha);
             *///? } else {
 
-            // for (ModelPart.Polygon polygon : cube.polygons) {
-            // 	Vector3f vector3f = polygon.normal.copy();
-            // 	vector3f.transform(matrix3f);
-            // 	float l = vector3f.x();
-            // 	float m = vector3f.y();
-            // 	float n = vector3f.z();
-            //
-            // 	for (int o = 0; o < 4; ++o) {
-            // 		ModelPart.Vertex vertex = polygon.vertices[o];
-            // 		float p = vertex.pos.x() / 16.0F;
-            // 		float q = vertex.pos.y() / 16.0F;
-            // 		float r = vertex.pos.z() / 16.0F;
-            // 		Vector4f vector4f = new Vector4f(p, q, r, 1.0F);
-            // 		vector4f.transform(matrix4f);
-            // 	vertexConsumer.vertex(vector4f.x(), vector4f.y(), vector4f.z(), red, green, blue, alpha, vertex.u, vertex.v, overlay,
-            //        light, l, m, n);
-            // 	}
-            // }
-            //? }
+            /*for (ModelPart.Polygon polygon : cube.polygons) {
+            	Vector3f vector3f = polygon.normal.copy();
+            	vector3f.transform(matrix3f);
+            	float l = vector3f.x();
+            	float m = vector3f.y();
+            	float n = vector3f.z();
+            
+            	for (int o = 0; o < 4; ++o) {
+            		ModelPart.Vertex vertex = polygon.vertices[o];
+            		float p = vertex.pos.x() / 16.0F;
+            		float q = vertex.pos.y() / 16.0F;
+            		float r = vertex.pos.z() / 16.0F;
+            		Vector4f vector4f = new Vector4f(p, q, r, 1.0F);
+            		vector4f.transform(matrix4f);
+            	vertexConsumer.vertex(vector4f.x(), vector4f.y(), vector4f.z(), red, green, blue, alpha, vertex.u, vertex.v, overlay,
+                   light, l, m, n);
+            	}
+            }
+            *///? }
 
         }
     }

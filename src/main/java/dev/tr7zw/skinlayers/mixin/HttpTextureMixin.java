@@ -11,38 +11,38 @@ public abstract class HttpTextureMixin {
     // Not a thing in 1.21.4+
 }
 //? } else {
-/*
- import java.io.File;
- import java.io.FileInputStream;
- import java.io.FileNotFoundException;
- import java.io.InputStream;
 
- import org.spongepowered.asm.mixin.Shadow;
+/*import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.InputStream;
 
- import com.mojang.blaze3d.platform.NativeImage;
+import org.spongepowered.asm.mixin.Shadow;
 
- import dev.tr7zw.skinlayers.accessor.HttpTextureAccessor;
- import net.minecraft.client.renderer.texture.AbstractTexture;
- import net.minecraft.client.renderer.texture.HttpTexture;
+import com.mojang.blaze3d.platform.NativeImage;
 
- @Mixin(HttpTexture.class)
- public abstract class HttpTextureMixin extends AbstractTexture implements HttpTextureAccessor {
+import dev.tr7zw.skinlayers.accessor.HttpTextureAccessor;
+import net.minecraft.client.renderer.texture.AbstractTexture;
+import net.minecraft.client.renderer.texture.HttpTexture;
 
-    @Shadow
-    private File file;
+@Mixin(HttpTexture.class)
+public abstract class HttpTextureMixin extends AbstractTexture implements HttpTextureAccessor {
 
-    @Override
-    public NativeImage getImage() throws FileNotFoundException {
-        if (this.file != null && this.file.isFile()) {
-            FileInputStream fileInputStream = new FileInputStream(this.file);
-            NativeImage nativeImage = load(fileInputStream);
-            return nativeImage;
-        }
-        return null;
-    }
+   @Shadow
+   private File file;
 
-    @Shadow
-    public abstract NativeImage load(InputStream inputStream);
+   @Override
+   public NativeImage getImage() throws FileNotFoundException {
+       if (this.file != null && this.file.isFile()) {
+           FileInputStream fileInputStream = new FileInputStream(this.file);
+           NativeImage nativeImage = load(fileInputStream);
+           return nativeImage;
+       }
+       return null;
+   }
 
- }
+   @Shadow
+   public abstract NativeImage load(InputStream inputStream);
+
+}
 *///? }

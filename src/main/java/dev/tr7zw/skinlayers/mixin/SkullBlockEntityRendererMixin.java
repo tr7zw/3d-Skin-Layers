@@ -47,11 +47,11 @@ import net.minecraft.client.model.object.skull.*;
 import net.minecraft.client.model.*;
 //? } else {
 
-// import net.minecraft.world.level.block.SkullBlock;
-// import net.minecraft.client.model.SkullModel;
-// import org.spongepowered.asm.mixin.Shadow;
-// import java.util.Map;
-//? }
+/*import net.minecraft.world.level.block.SkullBlock;
+import net.minecraft.client.model.SkullModel;
+import org.spongepowered.asm.mixin.Shadow;
+import java.util.Map;
+*///? }
 
 @Mixin(SkullBlockRenderer.class)
 public class SkullBlockEntityRendererMixin {
@@ -120,57 +120,57 @@ public class SkullBlockEntityRendererMixin {
 
     //? if <= 1.16.5 {
 
-    // @Shadow
-    // private static Map<net.minecraft.world.level.block.SkullBlock.Type, SkullModel> MODEL_BY_TYPE;
-    // @Shadow
-    // 	private static RenderType getRenderType(net.minecraft.world.level.block.SkullBlock.Type type,
-    //  GameProfile gameProfile) {return null;}
-    //? }
+    /*@Shadow
+    private static Map<net.minecraft.world.level.block.SkullBlock.Type, SkullModel> MODEL_BY_TYPE;
+    @Shadow
+    	private static RenderType getRenderType(net.minecraft.world.level.block.SkullBlock.Type type,
+     GameProfile gameProfile) {return null;}
+    *///? }
 
     //? if < 1.21.9 {
-    /*
-        @SuppressWarnings("resource")
-        @Inject(method = "render", at = @At("HEAD"))
-        public void render(SkullBlockEntity skullBlockEntity, float f, PoseStack poseStack,
-                MultiBufferSource multiBufferSource, int i, int j,
-                //?if >= 1.21.5 {
-                Vec3 vec3,
-                //? }
-                CallbackInfo info) {
-            Vec3 camera = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
-            if (!SkinLayersModBase.config.enableSkulls)
-                return;
-            if (internalDistToCenterSqr(skullBlockEntity.getBlockPos(), (int) camera.x(), (int) camera.y(),
-                    (int) camera.z()) < SkinLayersModBase.config.renderDistanceLOD
-                            * SkinLayersModBase.config.renderDistanceLOD) {
-                lastSkull = (SkullSettings) skullBlockEntity;
-                GameProfile gameProfile = null;
-                //?if <= 1.20.4 {
-                 /^gameProfile = skullBlockEntity.getOwnerProfile();
-                ^///? } else {
-                if (skullBlockEntity.getOwnerProfile() != null) {
-                    gameProfile = PlayerUtil.getProfile(skullBlockEntity.getOwnerProfile());
-                }
-                //? }
-                if (gameProfile == null)
-                    return;
-                Identifier textureLocation = PlayerUtil.getPlayerSkin(gameProfile);
-                if (textureLocation != lastSkull.getLastTexture()) {
-                    lastSkull.setInitialized(false);
-                }
-                if (!lastSkull.initialized() && lastSkull.getHeadLayers() == null) {
-                    lastSkull.setInitialized(true); // do this first, so if anything goes horribly wrong, it doesn't happen
-                                                    // next
-                                                    // frame again
-                    lastSkull.setLastTexture(textureLocation);
-                    SkinUtil.setup3dLayers(gameProfile, lastSkull);
-                }
-                renderNext = lastSkull.getHeadLayers() != null;
-            } else {
-                renderNext = false;
-                lastSkull = null;
+
+    /*@SuppressWarnings("resource")
+    @Inject(method = "render", at = @At("HEAD"))
+    public void render(SkullBlockEntity skullBlockEntity, float f, PoseStack poseStack,
+            MultiBufferSource multiBufferSource, int i, int j,
+            //?if >= 1.21.5 {
+            Vec3 vec3,
+            //? }
+            CallbackInfo info) {
+        Vec3 camera = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
+        if (!SkinLayersModBase.config.enableSkulls)
+            return;
+        if (internalDistToCenterSqr(skullBlockEntity.getBlockPos(), (int) camera.x(), (int) camera.y(),
+                (int) camera.z()) < SkinLayersModBase.config.renderDistanceLOD
+                        * SkinLayersModBase.config.renderDistanceLOD) {
+            lastSkull = (SkullSettings) skullBlockEntity;
+            GameProfile gameProfile = null;
+            //?if <= 1.20.4 {
+             /^gameProfile = skullBlockEntity.getOwnerProfile();
+            ^///? } else {
+            if (skullBlockEntity.getOwnerProfile() != null) {
+                gameProfile = PlayerUtil.getProfile(skullBlockEntity.getOwnerProfile());
             }
+            //? }
+            if (gameProfile == null)
+                return;
+            Identifier textureLocation = PlayerUtil.getPlayerSkin(gameProfile);
+            if (textureLocation != lastSkull.getLastTexture()) {
+                lastSkull.setInitialized(false);
+            }
+            if (!lastSkull.initialized() && lastSkull.getHeadLayers() == null) {
+                lastSkull.setInitialized(true); // do this first, so if anything goes horribly wrong, it doesn't happen
+                                                // next
+                                                // frame again
+                lastSkull.setLastTexture(textureLocation);
+                SkinUtil.setup3dLayers(gameProfile, lastSkull);
+            }
+            renderNext = lastSkull.getHeadLayers() != null;
+        } else {
+            renderNext = false;
+            lastSkull = null;
         }
+    }
     *///? }
 
     private double internalDistToCenterSqr(BlockPos pos, double d, double e, double f) {
@@ -181,37 +181,37 @@ public class SkullBlockEntityRendererMixin {
     }
 
     //? if < 1.21.9 {
-    /*
-        @Inject(method = "renderSkull", at = @At("HEAD"))
-     //? if >= 1.17.0 {
+
+    /*@Inject(method = "renderSkull", at = @At("HEAD"))
+    //? if >= 1.17.0 {
     
-         private static void renderSkull(Direction direction, float f, float g, PoseStack poseStack,
-                 MultiBufferSource multiBufferSource, int i, SkullModelBase skullModelBase, RenderType renderType,
-                 CallbackInfo ci) {
-     //? } else {
+     private static void renderSkull(Direction direction, float f, float g, PoseStack poseStack,
+             MultiBufferSource multiBufferSource, int i, SkullModelBase skullModelBase, RenderType renderType,
+             CallbackInfo ci) {
+    //? } else {
     
-     // private static void renderSkull(Direction direction, float f,
-     // net.minecraft.world.level.block.SkullBlock.Type type, GameProfile gameProfile, float g,
-     // PoseStack poseStack, MultiBufferSource multiBufferSource, int i, CallbackInfo ci) {
-     // SkullModel skullModelBase = (SkullModel) MODEL_BY_TYPE.get(type);
-     //? }
-            if (skullModelBase instanceof SkullModelAccessor accessor) {
-                if (!renderNext || lastSkull == null) {
-                    accessor.injectHatMesh(null);
-                    lastSkull = null;
-                    return;
-                }
-                Mesh mesh = lastSkull.getHeadLayers();
-                if (mesh == null) {
-                    accessor.injectHatMesh(null);
-                    lastSkull = null;
-                    return;
-                }
-                accessor.injectHatMesh(mesh);
-                renderNext = false;
+    /^private static void renderSkull(Direction direction, float f,
+    net.minecraft.world.level.block.SkullBlock.Type type, GameProfile gameProfile, float g,
+    PoseStack poseStack, MultiBufferSource multiBufferSource, int i, CallbackInfo ci) {
+    SkullModel skullModelBase = (SkullModel) MODEL_BY_TYPE.get(type);
+    ^///? }
+        if (skullModelBase instanceof SkullModelAccessor accessor) {
+            if (!renderNext || lastSkull == null) {
+                accessor.injectHatMesh(null);
                 lastSkull = null;
+                return;
             }
+            Mesh mesh = lastSkull.getHeadLayers();
+            if (mesh == null) {
+                accessor.injectHatMesh(null);
+                lastSkull = null;
+                return;
+            }
+            accessor.injectHatMesh(mesh);
+            renderNext = false;
+            lastSkull = null;
         }
+    }
     *///? }
 
 }

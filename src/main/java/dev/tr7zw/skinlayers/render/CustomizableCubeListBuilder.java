@@ -124,9 +124,9 @@ public class CustomizableCubeListBuilder implements ModelBuilder {
                 this.vanillaCubes.add(cubeList.getCubes().get(0).bake(textureWidth, textureHeight));
             }
             //? } else {
-            /*
-             this.cubes.add(new CustomizableCube(this.u, this.v, (mirror ? -1 : 1) * x, y, z, pixelSize, pixelSize,
-                    pixelSize, 0, 0, 0, this.mirror, textureWidth, textureHeight, hide, corners));
+
+            /*this.cubes.add(new CustomizableCube(this.u, this.v, (mirror ? -1 : 1) * x, y, z, pixelSize, pixelSize,
+                   pixelSize, 0, 0, 0, this.mirror, textureWidth, textureHeight, hide, corners));
             *///? }
         }
         return this;

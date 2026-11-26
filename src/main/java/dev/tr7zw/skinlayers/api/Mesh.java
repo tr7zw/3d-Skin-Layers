@@ -36,8 +36,8 @@ public interface Mesh {
         public void loadPose(PartPose partPose) {
             //? } else {
 
-            // public void loadPose(ModelPart partPose) {
-            //? }
+            /*public void loadPose(ModelPart partPose) {
+            *///? }
         }
 
         @Override
@@ -86,8 +86,8 @@ public interface Mesh {
     public void loadPose(PartPose partPose);
     //? } else {
 
-    // public void loadPose(ModelPart partPose);
-    //? }
+    /*public void loadPose(ModelPart partPose);
+    *///? }
 
     public void copyFrom(ModelPart modelPart);
 

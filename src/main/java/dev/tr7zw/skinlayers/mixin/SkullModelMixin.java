@@ -27,10 +27,10 @@ import net.minecraft.client.model.object.skull.*;
 @Mixin(SkullModel.class)
 //? } else {
 
-// import net.minecraft.client.model.HumanoidHeadModel;
-//
-// @Mixin(HumanoidHeadModel.class)
-//? }
+/*import net.minecraft.client.model.HumanoidHeadModel;
+
+@Mixin(HumanoidHeadModel.class)
+*///? }
 public class SkullModelMixin implements SkullModelAccessor {
 
     @Shadow
@@ -39,8 +39,8 @@ public class SkullModelMixin implements SkullModelAccessor {
     private ModelPart head;
     //? } else {
 
-    // private ModelPart hat;
-    //? }
+    /*private ModelPart hat;
+    *///? }
 
     @Override
     public void injectHatMesh(Mesh mesh) {
@@ -53,8 +53,8 @@ public class SkullModelMixin implements SkullModelAccessor {
         });
         //? } else {
 
-        // ((ModelPartInjector)(Object)hat).setInjectedMesh(mesh, OffsetProvider.SKULL);
-        //? }
+        /*((ModelPartInjector)(Object)hat).setInjectedMesh(mesh, OffsetProvider.SKULL);
+        *///? }
     }
 
     //? if >= 1.21.9 {
