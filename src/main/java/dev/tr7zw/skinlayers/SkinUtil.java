@@ -32,7 +32,7 @@ public class SkinUtil {
                 }
             }).build();
 
-    public static NativeImage getTexture(Identifier resourceLocation, GameProfile profile, SkullSettings settings) {
+    public static TextureRepsonse getTexture(Identifier resourceLocation, GameProfile profile, SkullSettings settings) {
         if (resourceLocation == null) {
             return null;
         }
@@ -41,9 +41,9 @@ public class SkinUtil {
             NativeImage cachedImage = CACHE.getIfPresent(resourceLocation);
             if (cachedImage != null && (Object) cachedImage instanceof NativeImageAccessor ac
                     && ac.skinlayers$isAllocated()) {
-                return cachedImage;
+                return new TextureRepsonse(cachedImage, false);
             } else if (SKIN_CHECK_CACHE.getIfPresent(resourceLocation) != null) {
-                return null; // currently processing, don't try again
+                return new TextureRepsonse(null, true); // currently processing, don't start another one
             } else {
                 // got invalidated, remove from cache
                 CACHE.invalidate(resourceLocation);
@@ -61,7 +61,7 @@ public class SkinUtil {
                     NativeImage skin = NativeImage.read(resource.getInputStream());
                 *///?}
                 CACHE.put(resourceLocation, skin);
-                return skin;
+                return new TextureRepsonse(skin, false);
             }
             var texture = Minecraft.getInstance().getTextureManager().getTexture(resourceLocation);
             if (texture == null) {
@@ -77,7 +77,7 @@ public class SkinUtil {
                     SkinTextureLoader.loadSkin(profile).thenAccept(skin -> {
                         CACHE.put(resourceLocation, skin);
                     });
-                    return null;
+                    return new TextureRepsonse(null, true);
                 }
             }
             //?} else {
@@ -88,23 +88,23 @@ public class SkinUtil {
                     NativeImage img = httpTexture.getImage();
                     if (img != null && (Object) img instanceof NativeImageAccessor ac && ac.skinlayers$isAllocated()) {
                         CACHE.put(resourceLocation, img);
-                        return img;
+                        return new TextureRepsonse(img, false);
                     }
                 } catch (Exception ex) {
                     // not there
                 }
-                return null; // not yet initialized, but also not ready
+                return new TextureRepsonse(null, true); // not yet initialized, but also not ready
             }
             if (texture instanceof DynamicTexture) {
                 try {
                     NativeImage img = ((DynamicTexture) texture).getPixels();
                     if (img != null && (Object) img instanceof NativeImageAccessor ac && ac.skinlayers$isAllocated()) {
-                        return img;
+                        return new TextureRepsonse(img, false);
                     }
                 } catch (Exception ex) {
                     // not backed by an image
                 }
-                return null; // not yet initialized, but also not ready
+                return new TextureRepsonse(null, true); // not yet initialized, but also not ready
             }
              */
             //?}
@@ -121,11 +121,15 @@ public class SkinUtil {
             }
             SkinLayersModBase.LOGGER.warn("Unable to handle skin " + resourceLocation
                     + ". Potentially a conflict with another mod. (" + texture.getClass().getName() + ")");
-            return null;
+            return new TextureRepsonse(null, false);
         } catch (Exception ex) {
             SkinLayersModBase.LOGGER.error("Error while resolving a skin texture.", ex);
-            return null;
+            return new TextureRepsonse(null, false);
         }
+    }
+
+    private record TextureRepsonse(NativeImage skin, boolean loading) {
+
     }
 
     public static boolean setup3dLayers(
@@ -157,25 +161,29 @@ public class SkinUtil {
         GameProfile profile = null;
         */
         //? }
-        NativeImage skin = getTexture(skinLocation, profile, null);
-        if (skin == null || skin.getWidth() != 64 || skin.getHeight() != 64) { // Skin is null or not a 64x64 skin, hd
+        TextureRepsonse response = getTexture(skinLocation, profile, null);
+        if(response == null || response.loading) {
+            // Skin is still loading, don't do anything yet
+            return false;
+        }
+        if (response.skin == null || response.skin.getWidth() != 64 || response.skin.getHeight() != 64) { // Skin is null or not a 64x64 skin, hd
             // skins won't work
             settings.setCurrentSkin(skinLocation);
             settings.setThinArms(thinArms);
             settings.clearMeshes();
             return false;
         }
-        settings.setLeftLegMesh(SkinLayersAPI.getMeshHelper().create3DMesh(skin, 4, 12, 4, 0, 48, true, 0f));
-        settings.setRightLegMesh(SkinLayersAPI.getMeshHelper().create3DMesh(skin, 4, 12, 4, 0, 32, true, 0f));
+        settings.setLeftLegMesh(SkinLayersAPI.getMeshHelper().create3DMesh(response.skin, 4, 12, 4, 0, 48, true, 0f));
+        settings.setRightLegMesh(SkinLayersAPI.getMeshHelper().create3DMesh(response.skin, 4, 12, 4, 0, 32, true, 0f));
         if (thinArms) {
-            settings.setLeftArmMesh(SkinLayersAPI.getMeshHelper().create3DMesh(skin, 3, 12, 4, 48, 48, true, -2f));
-            settings.setRightArmMesh(SkinLayersAPI.getMeshHelper().create3DMesh(skin, 3, 12, 4, 40, 32, true, -2f));
+            settings.setLeftArmMesh(SkinLayersAPI.getMeshHelper().create3DMesh(response.skin, 3, 12, 4, 48, 48, true, -2f));
+            settings.setRightArmMesh(SkinLayersAPI.getMeshHelper().create3DMesh(response.skin, 3, 12, 4, 40, 32, true, -2f));
         } else {
-            settings.setLeftArmMesh(SkinLayersAPI.getMeshHelper().create3DMesh(skin, 4, 12, 4, 48, 48, true, -2));
-            settings.setRightArmMesh(SkinLayersAPI.getMeshHelper().create3DMesh(skin, 4, 12, 4, 40, 32, true, -2));
+            settings.setLeftArmMesh(SkinLayersAPI.getMeshHelper().create3DMesh(response.skin, 4, 12, 4, 48, 48, true, -2));
+            settings.setRightArmMesh(SkinLayersAPI.getMeshHelper().create3DMesh(response.skin, 4, 12, 4, 40, 32, true, -2));
         }
-        settings.setTorsoMesh(SkinLayersAPI.getMeshHelper().create3DMesh(skin, 8, 12, 4, 16, 32, true, 0));
-        settings.setHeadMesh(SkinLayersAPI.getMeshHelper().create3DMesh(skin, 8, 8, 8, 32, 0, false, 0.6f));
+        settings.setTorsoMesh(SkinLayersAPI.getMeshHelper().create3DMesh(response.skin, 8, 12, 4, 16, 32, true, 0));
+        settings.setHeadMesh(SkinLayersAPI.getMeshHelper().create3DMesh(response.skin, 8, 8, 8, 32, 0, false, 0.6f));
         settings.setCurrentSkin(skinLocation);
         settings.setThinArms(thinArms);
         return true;
@@ -189,24 +197,16 @@ public class SkinUtil {
         if (playerSkin == null) {
             return false; // no skin
         }
-        NativeImage skin = SkinUtil.getTexture(playerSkin, gameprofile, settings);
-        if (skin == null || skin.getWidth() != 64 || skin.getHeight() != 64) {
+        TextureRepsonse response = SkinUtil.getTexture(playerSkin, gameprofile, settings);
+        if(response == null || response.loading) {
+            // Skin is still loading, don't do anything yet
+            settings.setInitialized(false);
             return false;
         }
-        settings.setupHeadLayers(SkinLayersAPI.getMeshHelper().create3DMesh(skin, 8, 8, 8, 32, 0, false, 0.6f));
-        settings.setInitialized(true);
-        return true;
-    }
-
-    public static boolean setup3dLayers(Identifier playerSkin, SkullSettings settings) {
-        if (playerSkin == null) {
-            return false; // no skin
-        }
-        NativeImage skin = SkinUtil.getTexture(playerSkin, null, settings);
-        if (skin == null || skin.getWidth() != 64 || skin.getHeight() != 64) {
+        if (response.skin == null || response.skin.getWidth() != 64 || response.skin.getHeight() != 64) {
             return false;
         }
-        settings.setupHeadLayers(SkinLayersAPI.getMeshHelper().create3DMesh(skin, 8, 8, 8, 32, 0, false, 0.6f));
+        settings.setupHeadLayers(SkinLayersAPI.getMeshHelper().create3DMesh(response.skin, 8, 8, 8, 32, 0, false, 0.6f));
         settings.setInitialized(true);
         return true;
     }
