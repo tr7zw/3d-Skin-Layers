@@ -174,7 +174,11 @@ public abstract class PlayerRendererMixin
     }
     *///? }
 
-    @Inject(method = "renderHand", at = @At("HEAD"))
+    //? if >= 26.4 {
+    @Inject(method = "submitHand", at = @At("HEAD"))
+    //? } else {
+    //@Inject(method = "renderHand", at = @At("HEAD"))
+    //? }
     //? if >= 1.21.2 {
 
     private void renderHandStart(PoseStack poseStack,
