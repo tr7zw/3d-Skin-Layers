@@ -8,7 +8,6 @@ import dev.tr7zw.skinlayers.api.*;
 import dev.tr7zw.transition.mc.*;
 import net.minecraft.client.*;
 import net.minecraft.client.renderer.texture.*;
-import net.minecraft.client.resources.*;
 import net.minecraft.resources.*;
 import net.minecraft.server.packs.resources.*;
 
@@ -32,7 +31,7 @@ public class SkinUtil {
                 }
             }).build();
 
-    public static TextureRepsonse getTexture(Identifier resourceLocation, GameProfile profile, SkullSettings settings) {
+    public static TextureResponse getTexture(Identifier resourceLocation, GameProfile profile, SkullSettings settings) {
         if (resourceLocation == null) {
             return null;
         }
@@ -41,9 +40,9 @@ public class SkinUtil {
             NativeImage cachedImage = CACHE.getIfPresent(resourceLocation);
             if (cachedImage != null && (Object) cachedImage instanceof NativeImageAccessor ac
                     && ac.skinlayers$isAllocated()) {
-                return new TextureRepsonse(cachedImage, false);
+                return new TextureResponse(cachedImage, false);
             } else if (SKIN_CHECK_CACHE.getIfPresent(resourceLocation) != null) {
-                return new TextureRepsonse(null, true); // currently processing, don't start another one
+                return new TextureResponse(null, true); // currently processing, don't start another one
             } else {
                 // got invalidated, remove from cache
                 CACHE.invalidate(resourceLocation);
@@ -61,7 +60,7 @@ public class SkinUtil {
                     NativeImage skin = NativeImage.read(resource.getInputStream());
                 *///?}
                 CACHE.put(resourceLocation, skin);
-                return new TextureRepsonse(skin, false);
+                return new TextureResponse(skin, false);
             }
             var texture = Minecraft.getInstance().getTextureManager().getTexture(resourceLocation);
             if (texture == null) {
@@ -77,7 +76,7 @@ public class SkinUtil {
                     SkinTextureLoader.loadSkin(profile).thenAccept(skin -> {
                         CACHE.put(resourceLocation, skin);
                     });
-                    return new TextureRepsonse(null, true);
+                    return new TextureResponse(null, true);
                 }
             }
             //?} else {
@@ -88,23 +87,23 @@ public class SkinUtil {
                     NativeImage img = httpTexture.getImage();
                     if (img != null && (Object) img instanceof NativeImageAccessor ac && ac.skinlayers$isAllocated()) {
                         CACHE.put(resourceLocation, img);
-                        return new TextureRepsonse(img, false);
+                        return new TextureResponse(img, false);
                     }
                 } catch (Exception ex) {
                     // not there
                 }
-                return new TextureRepsonse(null, true); // not yet initialized, but also not ready
+                return new TextureResponse(null, true); // not yet initialized, but also not ready
             }
             if (texture instanceof DynamicTexture) {
                 try {
                     NativeImage img = ((DynamicTexture) texture).getPixels();
                     if (img != null && (Object) img instanceof NativeImageAccessor ac && ac.skinlayers$isAllocated()) {
-                        return new TextureRepsonse(img, false);
+                        return new TextureResponse(img, false);
                     }
                 } catch (Exception ex) {
                     // not backed by an image
                 }
-                return new TextureRepsonse(null, true); // not yet initialized, but also not ready
+                return new TextureResponse(null, true); // not yet initialized, but also not ready
             }
              */
             //?}
@@ -121,14 +120,14 @@ public class SkinUtil {
             }
             SkinLayersModBase.LOGGER.warn("Unable to handle skin " + resourceLocation
                     + ". Potentially a conflict with another mod. (" + texture.getClass().getName() + ")");
-            return new TextureRepsonse(null, false);
+            return new TextureResponse(null, false);
         } catch (Exception ex) {
             SkinLayersModBase.LOGGER.error("Error while resolving a skin texture.", ex);
-            return new TextureRepsonse(null, false);
+            return new TextureResponse(null, false);
         }
     }
 
-    public record TextureRepsonse(NativeImage skin, boolean loading) {
+    public record TextureResponse(NativeImage skin, boolean loading) {
 
     }
 
@@ -161,7 +160,7 @@ public class SkinUtil {
         GameProfile profile = null;
         */
         //? }
-        TextureRepsonse response = getTexture(skinLocation, profile, null);
+        TextureResponse response = getTexture(skinLocation, profile, null);
         if (response == null || response.loading) {
             // Skin is still loading, don't do anything yet
             return false;
@@ -201,7 +200,7 @@ public class SkinUtil {
         if (playerSkin == null) {
             return false; // no skin
         }
-        TextureRepsonse response = SkinUtil.getTexture(playerSkin, gameprofile, settings);
+        TextureResponse response = SkinUtil.getTexture(playerSkin, gameprofile, settings);
         if (response == null || response.loading) {
             // Skin is still loading, don't do anything yet
             settings.setInitialized(false);
