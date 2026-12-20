@@ -128,7 +128,7 @@ public class SkinUtil {
         }
     }
 
-    private record TextureRepsonse(NativeImage skin, boolean loading) {
+    public record TextureRepsonse(NativeImage skin, boolean loading) {
 
     }
 
